@@ -9,6 +9,12 @@ interface RepositorySiswa {
     suspend fun postDataSiswa(Siswa: Siswa)
     suspend fun getSatuSiswa(id: Long): Siswa?
     suspend fun editSatuSiswa(id: Long, Siswa: Siswa)
-    suspend fun hapusSiswa(id: Long)
+    suspend fun hapusSatuSiswa(id: Long)
 }
 
+class FirebaseRepositorySiswa : RepositorySiswa {
+    private val db = FirebaseFirestore.getInstance()
+    private val collection = db.collection("siswa")
+
+
+}
